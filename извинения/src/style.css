@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-cream: #fff9f5;
+  --color-powder-50: #fdf2ef;
+  --color-powder-100: #fae6e1;
+  --color-powder-200: #f2d0ca;
+  --color-powder-300: #e5b2aa;
+  --color-rose-accent: #d97c8a;
+  --color-rose-deep: #c46271;
+  --color-cocoa: #4e393c;
+  --color-cocoa-light: #7c6165;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(242, 208, 202, 0.45), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(232, 180, 184, 0.35), transparent 45%),
+      #fff9f5;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Карточки и тени */
+.romantic-card {
+  background: rgba(255, 253, 251, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 208, 202, 0.75);
+  border-radius: 28px;
+  box-shadow:
+    0 20px 50px -18px rgba(140, 92, 98, 0.18),
+    0 4px 16px -4px rgba(217, 124, 138, 0.1);
+}
+
+.shadow-soft-img {
+  box-shadow: 0 14px 32px -10px rgba(140, 92, 98, 0.25);
+}
+
+.shadow-btn {
+  box-shadow: 0 10px 24px -8px rgba(217, 124, 138, 0.55);
+}
+
+.shadow-inner-soft {
+  box-shadow: inset 0 2px 8px rgba(140, 92, 98, 0.05);
+}
+
+/* Кнопки */
+.btn-primary {
+  background: linear-gradient(135deg, #e28b98 0%, #d46d7d 100%);
+  color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 14px 28px -8px rgba(212, 109, 125, 0.65);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: #fdf2ef;
+  color: #7c6165;
+  border: 1.5px solid #ebd1cc;
+  box-shadow: 0 6px 16px -6px rgba(140, 92, 98, 0.15);
+  transition:
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #fae6e1;
+}
+
+/* Переходы между экранами */
+.screen-panel {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen-panel.is-entering {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+
+.screen-panel.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.screen-panel.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+}
+
+/* Форма и инпуты */
+.form-block {
+  background: rgba(253, 242, 239, 0.55);
+  border: 1px solid rgba(242, 208, 202, 0.65);
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.form-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4e393c;
+  margin-bottom: 0.75rem;
+}
+
+.romantic-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #edd6d1;
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: #4e393c;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.romantic-input::placeholder {
+  color: #b49aa0;
+}
+
+.romantic-input:focus {
+  border-color: #d97c8a;
+  box-shadow: 0 0 0 3px rgba(217, 124, 138, 0.16);
+}
+
+/* Пилюли выбора (радио и подпункты) */
+.choice-pill,
+.sub-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #edd6d1;
+  color: #5c4548;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.choice-pill:hover,
+.sub-pill:hover {
+  border-color: #df9ea7;
+  background: #fff7f5;
+}
+
+.choice-pill:has(input:checked),
+.sub-pill:has(input:checked) {
+  background: linear-gradient(135deg, #f9e2e5 0%, #f5d3d8 100%);
+  border-color: #d97c8a;
+  color: #4e393c;
+  box-shadow: 0 4px 12px -4px rgba(217, 124, 138, 0.35);
+}
+
+/* Карточки-чекбоксы в разделе "Что мне купить?" */
+.option-card {
+  background: #ffffff;
+  border: 1.5px solid #edd6d1;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.option-card:has(> .choice-check input:checked) {
+  border-color: #d97c8a;
+  background: #fffaf9;
+  box-shadow: 0 6px 18px -8px rgba(217, 124, 138, 0.28);
+}
+
+.choice-check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.5px solid #dfbfba;
+  background: #fff9f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.choice-check input:checked + .check-box {
+  background: #d97c8a;
+  border-color: #d97c8a;
+}
+
+.choice-check input:checked + .check-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Плавное раскрытие вложенных опций */
+.collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.collapsible.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapsible-inner {
+  overflow: hidden;
+}
+
+/* Анимация сердечек */
+@keyframes pulseHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: pulseHeart 1.8s ease-in-out infinite;
+}
+
+@keyframes floatUpBg {
+  0% {
+    transform: translateY(105vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-15vh) rotate(25deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.bg-heart {
+  position: absolute;
+  bottom: -40px;
+  color: #e4a5ae;
+  animation: floatUpBg linear infinite;
+  user-select: none;
+}
+
+@keyframes burstHeartFly {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(var(--sc)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.burst-heart {
+  position: fixed;
+  color: #d97c8a;
+  pointer-events: none;
+  animation: burstHeartFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  user-select: none;
+}
