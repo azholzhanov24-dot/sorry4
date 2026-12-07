@@ -12,6 +12,15 @@
     />
   </head>
   <body class="min-h-dvh bg-cream text-cocoa antialiased selection:bg-powder-200 selection:text-cocoa overflow-x-hidden">
+    <!-- Скрытая статическая форма-шаблон для бота Netlify -->
+    <form name="apology-date" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="date" />
+      <input type="text" name="time" />
+      <input type="text" name="place" />
+      <textarea name="purchases"></textarea>
+      <textarea name="note"></textarea>
+    </form>
+
     <!-- Фоновые парящие сердечки -->
     <div id="bg-hearts" class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true"></div>
 
@@ -115,18 +124,9 @@
             id="apology-form"
             name="apology-date"
             method="POST"
-            data-netlify="true"
             class="space-y-6"
           >
             <input type="hidden" name="form-name" value="apology-date" />
-            <!-- Скрытые поля для гарантированной фиксации агрегированных данных в Netlify Forms -->
-            <input type="hidden" name="place_summary" value="" />
-            <input type="hidden" name="purchases_summary" value="" />
-            <input type="hidden" name="food_details" value="" />
-            <input type="hidden" name="sweets_details" value="" />
-            <input type="hidden" name="salty_details" value="" />
-            <input type="hidden" name="drink_details" value="" />
-            <input type="hidden" name="other_purchase_details" value="" />
 
             <!-- 1. Дата и время -->
             <div class="form-block">
